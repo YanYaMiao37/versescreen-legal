@@ -18,10 +18,10 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outli
 .skip-link { position: fixed; top: -100px; left: 1rem; background: var(--background); padding: .8rem 1rem; z-index: 10; }
 .skip-link:focus { top: 1rem; }
 .site-header, main, .site-footer { width: min(1120px, calc(100% - 80px)); margin-inline: auto; }
-.site-header { min-height: 100px; display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 2rem; border-bottom: 1px solid var(--border); }
+.site-header { min-height: 100px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2rem; border-bottom: 1px solid var(--border); }
+.site-header.has-language-switch { grid-template-columns: 1fr auto auto; }
 .brand { display: inline-flex; align-items: center; gap: .8rem; color: var(--text); font-size: 1.25rem; font-weight: 650; letter-spacing: -.04em; text-decoration: none; }
-.brand-mark { font-family: Georgia, serif; font-size: .9rem; letter-spacing: -.08em; border: 1px solid var(--border); border-radius: 50%; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; }
-.brand-mark span { color: var(--accent); padding-inline: .1rem; }
+.brand-icon { width: 38px; height: 38px; border-radius: 9px; }
 .site-header nav { display: flex; gap: 1.6rem; font-size: .9rem; }
 .site-header nav a { color: var(--muted); text-decoration: none; padding-block: .65rem; }
 .site-header nav a[aria-current] { color: var(--accent); text-decoration: underline; }
@@ -59,18 +59,47 @@ h1 { font-family: Georgia, "Songti SC", "SimSun", serif; font-weight: 400; line-
 .policy-links section { padding-block: 2rem 2.3rem; }
 .policy-links section:first-child { border-right: 1px solid var(--border); padding-right: 2rem; }
 .policy-links section:last-child { padding-left: 3rem; }
-.policy-links h2 { font-size: 1.4rem; font-weight: 600; line-height: 1.5; margin-bottom: 1rem; }
+.policy-links h2, .policy-links h3 { font-size: 1.4rem; font-weight: 600; line-height: 1.5; margin-top: 0; margin-bottom: 1rem; }
 .policy-links p { font-size: .95rem; color: var(--muted); }
 .policy-links a { padding-block: .4rem; }
 .operator-info { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; margin-block: 2.5rem 0; font-size: .9rem; }
 .operator-info dt { color: var(--muted); font-size: .8rem; }
 .operator-info dd { margin: .3rem 0 0; }
+.app-home { padding-bottom: 3.5rem; }
+.app-intro { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; padding-block: 3.5rem; text-align: center; }
+.intro-copy { width: min(100%, 740px); }
+.intro-brand { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.25rem; margin-bottom: 1.25rem; }
+.app-icon { width: 80px; height: 80px; border-radius: 19px; }
+.app-intro h1 { font-size: clamp(3rem, 6.3vw, 5.4rem); margin: 0; }
+.app-tagline { font-family: Georgia, serif; font-size: clamp(1.5rem, 2.5vw, 2rem); line-height: 1.4; margin-bottom: 1.25rem; }
+.app-description { color: var(--muted); max-width: 64ch; font-size: 1.05rem; line-height: 1.85; margin: 0 auto 1.8rem; }
+.primary-link { display: inline-flex; align-items: center; min-height: 48px; padding: .6rem 1.3rem; border: 1px solid var(--accent); border-radius: 6px; color: var(--background); background: var(--accent); text-decoration: none; transition: transform 160ms ease, opacity 160ms ease; }
+.primary-link:hover { transform: translateY(-2px); opacity: .9; }
+.intro-art, .feature-art { margin: 0; min-width: 0; }
+.intro-art img, .feature-art img { display: block; width: 100%; height: auto; }
+.intro-art { width: min(100%, 580px); animation: appear 650ms ease-out both; }
+.section-intro { text-align: center; }
+.section-intro h2 { font-family: Georgia, serif; font-size: clamp(2rem, 3.8vw, 3rem); font-weight: 400; line-height: 1.25; letter-spacing: -.025em; margin-bottom: 1rem; }
+.section-intro > p { color: var(--muted); max-width: 60ch; margin-inline: auto; }
+.app-features { border-top: 1px solid var(--border); padding-block: 3.5rem; scroll-margin-top: 2rem; }
+.feature-row { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 4rem; padding-top: 3rem; }
+.feature-copy h3 { font-family: Georgia, serif; font-weight: 400; font-size: 1.9rem; line-height: 1.35; margin: 0 0 1rem; }
+.feature-copy p { color: var(--muted); margin-bottom: .9rem; }
+.feature-row-reverse { grid-template-columns: 1fr 1.15fr; padding-top: 3.5rem; }
+.feature-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 3rem; padding-block: 1.7rem; border-block: 1px solid var(--border); }
+.feature-notes h3 { font-size: 1.1rem; margin: 0 0 .6rem; }
+.feature-notes p { color: var(--muted); margin: 0; max-width: 45ch; }
+.home-legal { padding-top: 1.5rem; }
+.home-legal .policy-links { margin-top: 1.8rem; }
+@keyframes appear { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 760px) {
   .site-header, main, .site-footer { width: calc(100% - 40px); }
-  .site-header { min-height: 100px; grid-template-columns: 1fr auto; gap: .3rem 1rem; padding-block: 1rem .65rem; }
+  .site-header, .site-header.has-language-switch { min-height: 100px; grid-template-columns: 1fr auto; gap: .3rem 1rem; padding-block: 1rem .65rem; }
+  .site-header:not(.has-language-switch) { min-height: 84px; padding-block: .75rem; gap: 1rem; }
   .brand { font-size: 1.05rem; gap: .5rem; }
-  .brand-mark { width: 32px; height: 32px; }
+  .brand-icon { width: 32px; height: 32px; border-radius: 8px; }
   .site-header nav { grid-column: 1 / -1; grid-row: 2; gap: 1.5rem; font-size: .85rem; }
+  .site-header:not(.has-language-switch) nav { grid-column: 2; grid-row: 1; gap: 1rem; }
   .language-switch { grid-column: 2; grid-row: 1; }
   .document-heading { padding-block: 3rem 1.6rem; }
   .document-layout { display: block; padding-top: 0; padding-bottom: 2rem; }
@@ -80,11 +109,21 @@ h1 { font-family: Georgia, "Songti SC", "SimSun", serif; font-weight: 400; line-
   .policy-links section:first-child { border-right: 0; border-bottom: 1px solid var(--border); padding-right: 0; }
   .policy-links section:last-child { padding-left: 0; }
   .operator-info { display: grid; gap: 1.2rem; }
+  .app-intro { gap: 1rem; padding-block: 2.5rem; }
+  .intro-brand { gap: 1rem; }
+  .app-icon { width: 56px; height: 56px; border-radius: 13px; }
+  .app-description { max-width: 100%; }
+  .intro-art { max-width: 560px; margin-inline: auto; }
+  .app-features { padding-block: 2.5rem; }
+  .feature-row, .feature-row-reverse { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 2rem; }
+  .feature-row-reverse .feature-art { grid-row: 1; }
+  .feature-notes { grid-template-columns: 1fr; gap: 1.5rem; margin-top: 2rem; }
+  .home-legal { padding-top: 1rem; }
 }
 @media (prefers-color-scheme: dark) {
   :root { --background: #15201b; --surface: #1b2a22; --text: #edf2ee; --muted: #b0bfb5; --accent: #a5cfb2; --border: #354b3d; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .intro-art { animation: none; } .primary-link { transition: none; } .primary-link:hover { transform: none; } }
 @media print {
   :root { --background: #fff; --text: #000; --muted: #333; --accent: #000; --border: #ccc; }
   .site-header, .toc, .skip-link, .document-end, .document-meta > a { display: none; }
